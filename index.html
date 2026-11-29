@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Qué canción de Gayfolk eres? | El test</title>
-<meta name="description" content="Cinco preguntas, cuatro canciones reales. Descubre cuál de los temas de Planeta Gayfolk te pega hoy y comparte el resultado.">
-<meta property="og:title" content="¿Qué canción de Gayfolk eres?">
-<meta property="og:description" content="Cinco preguntas para descubrir qué canción te pega hoy.">
+<title>Tu cara A de Gayfolk | Cuatro canciones</title>
+<meta name="description" content="Elige una canción para escuchar ahora o responde a cinco preguntas para recibir y compartir una recomendación musical de Gayfolk.">
+<meta property="og:title" content="Tu cara A de Gayfolk">
+<meta property="og:description" content="Elige entre cuatro canciones de Gayfolk o deja que el test te recomiende una.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tu cara A de Gayfolk">
+<meta name="twitter:description" content="Escoge una pista al momento o encuentra tu cara A en cinco preguntas.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://mikesaintlouis.github.io/gayfolk-test/img/test.jpg">
@@ -18,7 +21,7 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "name": "¿Qué canción de Gayfolk eres?",
+      "name": "Tu cara A de Gayfolk",
       "inLanguage": "es",
       "about": {
         "@id": "https://gayfolkplanet.com/#artist"
@@ -33,7 +36,7 @@
         "WebPage",
         "Quiz"
       ],
-      "name": "¿Qué canción de Gayfolk eres?",
+      "name": "Tu cara A de Gayfolk",
       "inLanguage": "es",
       "about": {
         "@id": "https://gayfolkplanet.com/#artist"
@@ -53,12 +56,21 @@
 </head>
 <body>
 <a class="skip" href="#test">Saltar al test</a>
-<header class="shell mast"><span>PLANETA GAYFOLK</span><span>FANZINE SONORO · N.º 01</span></header>
+<header class="shell mast"><span>PLANETA GAYFOLK</span><span>CONCURSO DE VINILO · N.º 01</span></header>
 <main class="shell spread">
   <section class="hero" aria-labelledby="hero-title">
     <p class="eyebrow"><b>EL TEST</b> <span>·</span> 5 PREGUNTAS</p>
-    <h1 id="hero-title">¿Qué canción<br class="desktop"> de Gayfolk <span>eres?</span></h1>
-    <p class="intro">No es tu carta astral; es tu cara A de hoy. Cinco preguntas, cuatro canciones de Mike Sain't Louis y cero respuestas correctas.</p>
+    <h1 id="hero-title">Tu <span>cara A</span> de Gayfolk</h1>
+    <p class="intro">Elige una de cuatro canciones de Mike Sain't Louis para escuchar ahora. Si prefieres una recomendación del juego, responde las cinco preguntas.</p>
+    <details class="direct-tracks" id="direct-tracks">
+      <summary>Elegir canción sin hacer el test</summary>
+      <ul>
+        <li><a href="https://gayfolkplanet.com/singles/tan-cateto" data-song="tan-cateto">Tan Cateto <span>Plantarse</span></a></li>
+        <li><a href="https://gayfolkplanet.com/singles/soy-marica-sideral" data-song="soy-marica-sideral">Soy Marica Sideral <span>Brillar</span></a></li>
+        <li><a href="https://gayfolkplanet.com/singles/sing-me-a-sad-song" data-song="sing-me-a-sad-song">Sing Me a Sad Song <span>Hacer una pausa</span></a></li>
+        <li><a href="https://gayfolkplanet.com/singles/el-dia-de-la-liberacion" data-song="el-dia-de-la-liberacion">El día de la liberación <span>Pasar página</span></a></li>
+      </ul>
+    </details>
     <img class="vinyl" src="img/vinilo.svg" width="550" height="260" alt="" fetchpriority="high">
   </section>
   <section class="quiz" id="test" tabindex="-1" aria-label="Test musical">

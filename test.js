@@ -36,13 +36,13 @@ function winner(){
   const max=Math.max(...Object.values(counts));
   return [...answers].reverse().find(key=>counts[key]===max);
 }
-function renderResult(key,fromLink,focus){
+function renderResult(key,fromLink,focus,direct=false){
   const profile=profiles[key], song=profile&&songs.get(profile.slug);
   if(!song)return;
   shown=key;form.hidden=true;$("result").hidden=false;
   $("counter").textContent="RESULTADO / CARA A";
   progress.forEach(bar=>bar.classList.add("done"));
-  $("result-label").textContent=fromLink?"RESULTADO COMPARTIDO":"TU CARA A";
+  $("result-label").textContent=direct?"ESCUCHA ELEGIDA":fromLink?"RESULTADO COMPARTIDO":"TU CARA A";
   $("result-title").textContent=song.titulo;
   $("cover").src=`img/${song.slug}.jpg`;$("cover").alt=`Portada oficial de ${song.titulo}`;
   $("verdict").textContent=fromLink?song.resumen||profile.verdict:profile.verdict;
@@ -50,7 +50,7 @@ function renderResult(key,fromLink,focus){
   $("mature").hidden=!song.contenido_adulto;
   $("song").href=song.ficha;$("lyric").href=song.letra_url;$("lyric").hidden=!song.letra_url;
   $("share-feedback").textContent="";$("copy-box").hidden=true;
-  $("restart").textContent=fromLink?"Hacer mi test":"Hacer el test de nuevo";
+  $("restart").textContent=fromLink?"Hacer el test":"Hacer el test de nuevo";
   if(focus)$("result-title").focus();
 }
 function resultUrl(){
@@ -62,6 +62,14 @@ function readHash(){
 }
 if(Object.values(profiles).every(profile=>songs.has(profile.slug))){
   const linked=readHash();if(linked)renderResult(linked,true,false);else renderQuestion(false);
+  $("direct-tracks").addEventListener("click",event=>{
+    const link=event.target.closest("[data-song]");
+    if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const key=Object.keys(profiles).find(name=>profiles[name].slug===link.dataset.song);
+    if(!key)return;
+    event.preventDefault();
+    renderResult(key,true,true,true);
+  });
   window.addEventListener("hashchange",()=>{const next=readHash();if(next)renderResult(next,true,false);});
   form.addEventListener("submit",event=>{
     event.preventDefault();
@@ -76,10 +84,10 @@ if(Object.values(profiles).every(profile=>songs.has(profile.slug))){
     answers.length=0;q=0;renderQuestion(true);
   });
   $("share").addEventListener("click",async()=>{
-    const linked=$("result-label").textContent==="RESULTADO COMPARTIDO";
+    const linked=$("result-label").textContent!=="TU CARA A";
     const url=resultUrl(), title=$("result-title").textContent;
     if(location.protocol!=="file:"&&navigator.share){
-      try{await navigator.share({title:"¿Qué canción de Gayfolk eres?",text:linked?`Cara A de Gayfolk: ${title}`:`Mi cara A de Gayfolk: ${title}`,url});$("share-feedback").textContent="Resultado compartido.";return;}catch(error){if(error.name==="AbortError")return;}
+      try{await navigator.share({title:"Tu cara A de Gayfolk",text:linked?`Cara A de Gayfolk: ${title}`:`Mi cara A de Gayfolk: ${title}`,url});$("share-feedback").textContent="Resultado compartido.";return;}catch(error){if(error.name==="AbortError")return;}
     }
     try{
       if(location.protocol==="file:"||!navigator.clipboard)throw Error();
